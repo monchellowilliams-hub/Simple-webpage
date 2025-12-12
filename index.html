@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hebrew Hermeneutics – Hosted by Chello Da Great</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{
+      --bg:#001127;
+      --blue:#0066cc;
+      --gold:#d4af37;
+      --white:#ffffff;
+      --star:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d4af37" opacity="0.08"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>');
+      --tetragram:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 24" fill="%23d4af37" opacity="0.08"><text x="0" y="18" font-size="20">יהוה</text></svg>');
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:var(--bg) var(--star) 0 0 / 120px 120px,
+                 var(--bg) var(--tetragram) 60px 60px / 200px 60px;
+      color:var(--white);
+      font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+      line-height:1.6;
+    }
+    h1,h2,h3{font-weight:700;letter-spacing:.5px}
+    header{
+      text-align:center;
+      padding:3rem 1rem 2rem;
+      border-bottom:3px solid var(--gold);
+    }
+    header h1{font-size:2.5rem;color:var(--gold)}
+    header p{font-size:1.1rem;color:var(--blue)}
+    section{padding:2.5rem 1rem;max-width:1100px;margin:auto}
+    .gallery{
+      display:flex;flex-wrap:wrap;gap:1rem;justify-content:center
+    }
+    .gallery img{
+      width:250px;height:180px;object-fit:cover;
+      border:2px solid var(--gold);
+      border-radius:6px;
+      transition:transform .3s;
+    }
+    .gallery img:hover{transform:scale(1.05)}
+    .burning-bush{
+      position:fixed;
+      bottom:0;left:0;width:100%;height:100%;
+      pointer-events:none;z-index:-1;
+    }
+    footer{
+      text-align:center;
+      padding:2rem 1rem;
+      border-top:2px solid var(--blue);
+      font-size:.9rem;
+      color:var(--gold);
+    }
+    @media(min-width:700px){
+      header h1{font-size:3.2rem}
+      section{padding:3rem 2rem}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Hebrew Hermeneutics</h1>
+  <p>Hosted by Chello Da Great</p>
+  <p>Bridging Noahides, Christians, Jews & Seekers through sound Torah study</p>
+</header>
+
+<section>
+  <h2 style="color:#d4af37;margin-bottom:1rem">Gallery: One Torah, Many Faces</h2>
+  <div class="gallery">
+    <!-- REPLACE these placeholder links with real images (Jews & Christians of every nation studying together) -->
+    <img src="https://source.unsplash.com/250x180/?torah,african" alt="African Jews studying">
+    <img src="https://source.unsplash.com/250x180/?bible,study" alt="Multi-ethnic study group">
+    <img src="https://source.unsplash.com/250x180/?synagogue,learning" alt="Synagogue class">
+    <img src="https://source.unsplash.com/250x180/?christian,jewish" alt="Christian-Jewish dialogue">
+    <img src="https://source.unsplash.com/250x180/? Hebrew,text" alt="Hebrew text discussion">
+    <img src="https://source.unsplash.com/250x180/? prayer,shawl" alt="Praying with tallit">
+  </div>
+
+  <h3 style="margin-top:2.5rem;color:#0066cc">Why Hebrew Hermeneutics?</h3>
+  <p>
+    Whether you are a seasoned academic, a Noahide observing the Seven Laws,
+    or simply someone who refuses to read Scripture through sloppy translations,
+    this hub offers methodology rooted in peshat, midrash, and the unbroken
+    rabbinic chain. Join us in restoring the text to its original voice.
+  </p>
+</section>
+
+<canvas id="burningBush" class="burning-bush"></canvas>
+
+<footer>
+  © Hebrew Hermeneutics – All rights reserved
+</footer>
+
+<script>
+  // simple holographic flame animation on canvas
+  const c=document.getElementById('burningBush');
+  const ctx=c.getContext('2d');
+  function resize(){c.width=innerWidth;c.height=innerHeight;}
+  addEventListener('resize',resize);resize();
+  const flames=[];
+  for(let i=0;i<90;i++)flames.push({x:Math.random()*c.width,y:c.height+Math.random()*100,size:15+Math.random()*25,speed:1+Math.random()*2,hue:20+Math.random()*40});
+  function draw(){
+    ctx.fillStyle='rgba(0,17,39,0.15)';
+    ctx.fillRect(0,0,c.width,c.height);
+    flames.forEach(f=>{
+      f.y-=f.speed;
+      if(f.y<-50){f.y=c.height+50;f.x=Math.random()*c.width}
+      const grad=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.size);
+      grad.addColorStop(0,`hsla(${f.hue},100%,60%,0.9)`);
+      grad.addColorStop(0.4,`hsla(${f.hue},100%,50%,0.5)`);
+      grad.addColorStop(1,'transparent');
+      ctx.fillStyle=grad;
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.size,0,Math.PI*2);
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+
+</body>
+</html>
